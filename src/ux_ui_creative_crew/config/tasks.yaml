@@ -1,0 +1,71 @@
+---
+research_ux_ui_trends_and_standards:
+  description: Conduct comprehensive research for the {project_type} project by investigating
+    industry-specific UX/UI trends, current design standards, and best practices.
+    Gather design inspiration from competitor websites and apps, focusing on layout
+    patterns, interaction design, and user flow approaches. Research and document
+    accessibility requirements including WCAG guidelines and inclusive design principles.
+    Analyze what makes successful designs in this space and identify common pitfalls
+    to avoid.
+  expected_output: 'A detailed research report containing: 1) Industry UX/UI trends
+    and standards analysis, 2) Competitor design inspiration with screenshots and
+    analysis, 3) Accessibility requirements checklist with WCAG guidelines, 4) Key
+    insights and recommendations for the design approach, 5) Design patterns and best
+    practices specific to the project type.'
+  agent: ux_researcher
+create_wireframes_and_layout_proposals:
+  description: Based on the UX research findings, create actual visual wireframe images
+    for the {project_type} project using the Hugging Face Wireframe Tool. Generate
+    multiple wireframe images showing key screens/pages including layout structure,
+    navigation hierarchy, and component placement. For each major screen or user flow
+    identified in the research, create a corresponding wireframe image that visualizes
+    the page structure, interactive components (forms, menus, modals, buttons), and
+    user interface elements. Use the Hugging Face tool to generate professional wireframe
+    images that show box outlines, placeholder content, and clean schematic layouts.
+    Ensure all generated wireframe images align with the research insights and accessibility
+    requirements from the previous phase.
+  expected_output: 'Visual wireframe image collection including: 1) Generated wireframe
+    images for all key screens/pages of the {project_type}, 2) Navigation structure
+    wireframe showing menu hierarchy and user paths, 3) Interactive component wireframes
+    displaying forms, modals, and UI elements with proper spacing and layout, 4) User
+    flow wireframe sequence showing step-by-step journey screens, 5) Design annotations
+    explaining how each generated wireframe image connects to research insights and
+    accessibility requirements. All wireframes must be actual visual images generated
+    using the Hugging Face tool, not text descriptions.'
+  agent: wireframe_designer
+  context:
+  - research_ux_ui_trends_and_standards
+write_ui_copy_and_content:
+  description: Create all UI copy and content for the {project_type} wireframes, including
+    microcopy for buttons, labels, forms, tooltips, and error messages. Write longer-form
+    content such as landing page copy with hero sections, feature highlights, and
+    compelling CTAs. Ensure the tone and voice align with the target audience identified
+    in the research phase. Focus on creating clear, concise, and accessible copy that
+    guides users through the proposed user flows and supports the wireframe structure.
+  expected_output: 'Comprehensive copy documentation including: 1) Microcopy for all
+    UI elements (buttons, labels, forms, tooltips, error messages), 2) Landing page
+    content with hero copy, feature descriptions, and CTAs, 3) User flow supporting
+    copy that guides users through key journeys, 4) Tone and voice guidelines specific
+    to the target audience, 5) Accessibility and inclusivity compliance notes for
+    all copy.'
+  agent: ux_copywriter
+  context:
+  - create_wireframes_and_layout_proposals
+final_design_review_and_quality_assessment:
+  description: Conduct a comprehensive review of the entire {project_type} design
+    project, evaluating how well the UX research insights have been translated into
+    the wireframes and copy. Validate that all design decisions follow established
+    usability heuristics and accessibility standards (WCAG compliance). Review the
+    copywriter's content for tone consistency, grammar, inclusivity, and accessibility.
+    Identify any gaps between research recommendations and final implementation. Provide
+    specific feedback and improvement suggestions.
+  expected_output: 'Final quality assessment report including: 1) Research-to-design
+    alignment evaluation with specific examples, 2) Usability heuristics compliance
+    checklist with recommendations, 3) Accessibility audit findings and required corrections,
+    4) Copy review with tone, grammar, and inclusivity assessment, 5) Final go/no-go
+    decision with clear justification and next steps if revisions are needed.'
+  agent: design_critic
+  context:
+  - research_ux_ui_trends_and_standards
+  - create_wireframes_and_layout_proposals
+  - write_ui_copy_and_content
